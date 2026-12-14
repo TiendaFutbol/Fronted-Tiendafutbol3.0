@@ -1,0 +1,16 @@
+export { default as Home } from './Home';
+export { default as Productos } from './Productos';
+export { default as DetalleProducto } from './DetalleProducto';
+export { default as Categorias } from './Categorias';
+export { default as DetalleCategoria } from './DetalleCategoria';
+export { default as Ofertas } from './Ofertas';
+export { default as Nosotros } from './Nosotros';
+export { default as Login } from './Login';
+export { default as Registro } from './Registro';
+export { default as Blogs } from './Blogs';
+export { default as DetalleBlog } from './DetalleBlog';
+export { default as Contacto } from './Contacto';
+export { default as Carrito } from './Carrito';
+export { default as Checkout } from './Checkout';
+export { default as PagoCorrecto } from './PagoCorrecto';
+export { default as PagoError } from './PagoError';

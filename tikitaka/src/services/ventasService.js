@@ -1,0 +1,10 @@
+import { api, datos, recurso } from './api';
+const cliente = api(import.meta.env.VITE_VENTAS_URL || 'http://localhost:8083');
+export const ordenes = recurso(cliente, '/api/ordenes');
+export const boletas = recurso(cliente, '/api/boletas');
+export const carrito = recurso(cliente, '/api/carrito');
+export const vaciarCarrito = () => datos(cliente.delete('/api/carrito'));
+export const misOrdenes = () => datos(cliente.get('/api/ordenes/mis-ordenes'));
+export const pagar = id => datos(cliente.post(`/api/ordenes/${id}/pagar`));
+export const cambiarEstado = (id, estado) => datos(cliente.put(`/api/ordenes/${id}/estado`, { estado }));
+export const boletaPorOrden = id => datos(cliente.get(`/api/boletas/orden/${id}`));
