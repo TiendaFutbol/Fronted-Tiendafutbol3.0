@@ -6,3 +6,7 @@ export const registro = valor => datos(cliente.post('/api/auth/registro', valor,
 export const perfil = () => datos(cliente.get('/api/usuarios/me'));
 export const actualizarPerfil = valor => datos(cliente.put('/api/usuarios/me', valor));
 export const cambiarClave = valor => datos(cliente.patch('/api/usuarios/me/clave', valor));
+
+export const loginGoogle = credential => datos(cliente.post('/api/auth/google', { credential }, { sinToken: true }));
+export const registroGoogle = valor => datos(cliente.post('/api/auth/google/registro', valor, { sinToken: true }));
+export const vincularGoogle = valor => datos(cliente.post('/api/auth/google/vincular', valor, { sinRenovar: true }));

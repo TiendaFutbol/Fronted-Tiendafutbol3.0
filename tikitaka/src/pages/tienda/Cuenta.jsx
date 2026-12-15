@@ -8,6 +8,7 @@ import { misOrdenes, pagar, boletaPorOrden } from '../../services/ventasService'
 import { misNotificaciones, marcarLeida } from '../../services/notificacionService';
 import { useFetch } from '../../hooks/useFetch';
 import { Campo } from '../../components/Campo';
+import VincularGoogle from '../../components/VincularGoogle';
 import { Estado } from '../../components/Estado';
 import { formatCurrency } from '../../utils/formatCurrency';
 
@@ -21,6 +22,8 @@ export function Perfil() {
     const [mensajeClave, setMensajeClave] = useState('');
     const [guardandoPerfil, setGuardandoPerfil] = useState(false);
     const [guardandoClave, setGuardandoClave] = useState(false);
+    const [mensajeGoogle, setMensajeGoogle] = useState('');
+    const perfilVisible = usuario?.id === consultaPerfil.data.id ? { ...consultaPerfil.data, ...usuario } : consultaPerfil.data;
 
     async function guardarPerfil(evento) {
         evento.preventDefault();
@@ -112,16 +115,32 @@ export function Perfil() {
                 </form>
             )}
 
-            <hr />
-            <h2>Cambiar contraseña</h2>
-            <form onSubmit={guardarNuevaClave}>
-                <Campo label="Contraseña actual" name="claveActual" type="password" maxLength={72} />
-                <Campo label="Contraseña nueva" name="claveNueva" type="password" minLength={8} maxLength={72} />
-                <button className="btn neon" disabled={guardandoClave}>
-                    {guardandoClave ? 'Actualizando...' : 'Cambiar contraseña'}
-                </button>
-                {mensajeClave && <p role="status">{mensajeClave}</p>}
-            </form>
+            {consultaPerfil.data.id && (
+                <>
+                    <hr />
+                    <h2>Cambiar contraseña</h2>
+                    {perfilVisible.tieneClave === false ? (
+                        <p>Tu cuenta utiliza Google y no tiene una contraseña local.</p>
+                    ) : (
+                        <form onSubmit={guardarNuevaClave}>
+                            <Campo label="Contraseña actual" name="claveActual" type="password" maxLength={72} />
+                            <Campo label="Contraseña nueva" name="claveNueva" type="password" minLength={8} maxLength={72} />
+                            <button className="btn neon" disabled={guardandoClave}>
+                                {guardandoClave ? 'Actualizando...' : 'Cambiar contraseña'}
+                            </button>
+                            {mensajeClave && <p role="status">{mensajeClave}</p>}
+                        </form>
+                    )}
+                    {typeof perfilVisible.googleVinculado === 'boolean' && (
+                        <>
+                            <hr />
+                            <h2>Cuenta de Google</h2>
+                            <VincularGoogle usuario={perfilVisible} onVinculado={() => setMensajeGoogle('Google vinculado correctamente.')} />
+                            {mensajeGoogle && <p role="status">{mensajeGoogle}</p>}
+                        </>
+                    )}
+                </>
+            )}
         </section>
     );
 }

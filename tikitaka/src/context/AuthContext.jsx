@@ -5,6 +5,7 @@ const Context = createContext({ usuario: null, cargando: false });
 export function AuthProvider({ children }) {
     const [sesion, setSesion] = useState(leerSesion);
     const [cargando, setCargando] = useState(Boolean(leerSesion()));
+    const [registroGooglePendiente, setRegistroGooglePendiente] = useState(null);
     useEffect(() => {
         function actualizar() {
             setSesion(leerSesion());
@@ -29,15 +30,22 @@ export function AuthProvider({ children }) {
     }, []);
     async function entrar(correo, clave) {
         const respuesta = await login(correo, clave);
-        if (!respuesta.usuario || !respuesta.token)
-            throw new Error('Respuesta de login inválida');
+        return iniciarSesion(respuesta);
+    }
+    function iniciarSesion(respuesta) {
+        if (!respuesta?.usuario?.id || !respuesta.token || !respuesta.refreshToken) {
+            throw new Error('Respuesta de autenticación inválida.');
+        }
         guardarSesion(respuesta);
+        setRegistroGooglePendiente(null);
         return respuesta.usuario;
     }
     function salir() {
+        setRegistroGooglePendiente(null);
+        window.google?.accounts?.id?.disableAutoSelect?.();
         borrarSesion();
     }
-    return (<Context.Provider value={{ usuario: sesion?.usuario, entrar, salir, cargando }}>
+    return (<Context.Provider value={{ usuario: sesion?.usuario, entrar, salir, cargando, iniciarSesion, registroGooglePendiente, setRegistroGooglePendiente }}>
         {children}
     </Context.Provider>);
 }

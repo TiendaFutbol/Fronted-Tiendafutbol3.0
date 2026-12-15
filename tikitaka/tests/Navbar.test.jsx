@@ -9,6 +9,11 @@ describe('Componente Navbar', () => {
         expect(screen.getByRole('link', { name: 'Productos' })).toBeInTheDocument();
     });
 
+    it('muestra un acceso directo y destacado al registro', () => {
+        renderConProveedores(<Navbar />);
+        expect(screen.getByRole('link', { name: 'Crear cuenta' })).toHaveAttribute('href', '/registro');
+    });
+
     it('muestra el carrito vacío al iniciar', () => {
         renderConProveedores(<Navbar />);
         expect(screen.getByText('Carrito (0)')).toBeInTheDocument();

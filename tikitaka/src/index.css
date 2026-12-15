@@ -491,3 +491,33 @@ h1 {
     .sales-metric { min-height: 115px; }
     .sales-report .panel { padding: 16px; }
 }
+
+/* Acceso y registro */
+.nav-actions .nav-register {
+    color: #071108;
+    padding: 9px 14px;
+    white-space: nowrap;
+}
+.nav-actions .nav-register:hover, .nav-actions .nav-register:focus-visible {
+    color: #071108;
+    background: #b0ffb0;
+}
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    font-size: .9rem;
+    color: #d0d0d0;
+    text-align: center;
+}
+.auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid #ffffff35;
+}
+.google-access { text-align: center; }
+.google-button-container { display: flex; justify-content: center; min-height: 40px; }
+.google-button-container[hidden] { display: none; }
+.auth-register-callout { margin-top: 24px; border-top: 1px solid #ffffff35; padding-top: 16px; text-align: center; }
+.auth-register-callout p { margin-bottom: 10px; }

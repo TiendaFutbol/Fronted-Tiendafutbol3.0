@@ -49,7 +49,10 @@ export default function Navbar() {
                             </button>
                         </>
                     ) : (
-                        <Link to="/login">Ingresar</Link>
+                        <>
+                            <Link className="btn neon nav-register" to="/login">Ingresar</Link>
+                            <Link className="btn neon nav-register" to="/registro">Crear cuenta</Link>
+                        </>
                     )}
                     <Link className="cart-link" to="/carrito">
                         Carrito ({cantidadProductos})

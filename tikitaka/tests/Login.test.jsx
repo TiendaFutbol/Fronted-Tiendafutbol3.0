@@ -7,7 +7,8 @@ import { login } from '../src/services/identidadService';
 // Simulamos únicamente la llamada HTTP de inicio de sesión.
 vi.mock('../src/services/identidadService', () => ({
     login: vi.fn(),
-    perfil: vi.fn()
+    perfil: vi.fn(),
+    loginGoogle: vi.fn()
 }));
 
 describe('Página Login', () => {
@@ -20,7 +21,7 @@ describe('Página Login', () => {
     it('muestra error si se envía con campos vacíos', () => {
         renderConProveedores(<Login />);
         fireEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
-        expect(screen.getByText('Ingresa tu correo electrónico')).toBeInTheDocument();
+        expect(screen.getByText('Ingresa tu correo electrónico.')).toBeInTheDocument();
     });
 
     it('muestra error si el correo tiene formato inválido', () => {
@@ -29,7 +30,7 @@ describe('Página Login', () => {
             target: { value: 'no-es-un-correo' }
         });
         fireEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
-        expect(screen.getByText('Ingresa un correo válido')).toBeInTheDocument();
+        expect(screen.getByText('Ingresa un correo válido.')).toBeInTheDocument();
     });
 
     it('muestra error si falta la contraseña', () => {
@@ -38,7 +39,7 @@ describe('Página Login', () => {
             target: { value: 'cliente@example.com' }
         });
         fireEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
-        expect(screen.getByText('Ingresa tu contraseña')).toBeInTheDocument();
+        expect(screen.getByText('Ingresa tu contraseña.')).toBeInTheDocument();
     });
 
     it('muestra el error si las credenciales son incorrectas', async () => {

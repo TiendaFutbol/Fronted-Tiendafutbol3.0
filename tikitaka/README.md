@@ -93,3 +93,17 @@ El backend de Catálogo guarda las imágenes en el directorio configurado por `a
 7. Abrir el reporte con órdenes reales; comprobar los filtros, totales, estados y detalle.
 8. Exportar el XLSX, abrirlo con Excel o LibreOffice y comparar los totales con el reporte.
 9. Probar accesos rápidos del dashboard y revisar errores de conexión.
+
+
+## Registro e inicio de sesión con Google
+
+El frontend utiliza el botón oficial de Google Identity Services. No requiere instalar una dependencia nueva.
+
+- Copiar `.env.example` a `.env` si no existe y configurar `VITE_GOOGLE_CLIENT_ID` con el mismo identificador que utiliza Identidad. El Client ID es público; nunca colocar un Client Secret en React.
+- En Google Auth Platform autorizar `http://localhost:5173` como origen JavaScript (y los orígenes de despliegue que correspondan).
+- Usar la versión de Identidad con los endpoints `/api/auth/google`, `/api/auth/google/registro` y `/api/auth/google/vincular`, y la tabla de usuarios actualizada para `google_sub` y clave nullable.
+- Ejecutar `npm ci`, `npm run build`, `npm test` y `npm run dev` desde `tikitaka`.
+- Un visitante puede crear cuenta desde la barra superior, la pantalla de login o registro. Los nuevos usuarios Google deben completar RUN, nombre y apellido; la comuna, dirección y fecha de nacimiento son opcionales según el DTO de Identidad. La credencial temporal se conserva en memoria, no en URL, sessionStorage ni localStorage. Si se recarga la página, debe iniciar el flujo nuevamente.
+- El perfil indica si Google está vinculado y permite vincular una cuenta tradicional con contraseña actual y correo coincidente. Las cuentas sin contraseña local no muestran el formulario de cambio de clave.
+- El frontend almacena solamente los tokens de TikiTaka mediante el mecanismo de sesión existente. Los demás servicios no requieren configuración Google.
+- Si Google no carga o la configuración no coincide, el registro y login tradicional siguen disponibles.

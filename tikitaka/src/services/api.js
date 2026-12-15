@@ -65,7 +65,7 @@ export function api(baseURL) {
     });
     cliente.interceptors.response.use(respuesta => respuesta, async (error) => {
         const config = error.config;
-        if (error.response?.status === 401 && config && !config.sinToken && !config.reintentado && leerSesion()?.refreshToken && config.refreshOriginal === leerSesion()?.refreshToken) {
+        if (error.response?.status === 401 && config && !config.sinToken && !config.sinRenovar && !config.reintentado && leerSesion()?.refreshToken && config.refreshOriginal === leerSesion()?.refreshToken) {
             config.reintentado = true;
             try {
                 const actual = leerSesion();

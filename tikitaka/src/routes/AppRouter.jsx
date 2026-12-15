@@ -14,6 +14,7 @@ import Ofertas from '../pages/tienda/Ofertas';
 import Nosotros from '../pages/tienda/Nosotros';
 import Login from '../pages/tienda/Login';
 import Registro from '../pages/tienda/Registro';
+import CompletarRegistroGoogle from '../pages/tienda/CompletarRegistroGoogle';
 import Blogs from '../pages/tienda/Blogs';
 import DetalleBlog from '../pages/tienda/DetalleBlog';
 import Contacto from '../pages/tienda/Contacto';
@@ -57,6 +58,7 @@ export default function AppRouter() {
                     <Route path="nosotros" element={<Nosotros />} />
                     <Route path="login" element={<Login />} />
                     <Route path="registro" element={<Registro />} />
+                    <Route path="completar-registro-google" element={<CompletarRegistroGoogle />} />
                     <Route path="blogs" element={<Blogs />} />
                     <Route path="blogs/:id" element={<DetalleBlog />} />
                     <Route path="contacto" element={<Contacto />} />

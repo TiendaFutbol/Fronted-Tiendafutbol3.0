@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Campo } from '../../components/Campo';
+import AccesoGoogle from '../../components/AccesoGoogle';
+import { destinoAutenticacion } from '../../utils/destinoAutenticacion';
 import { correoValido } from '../../utils/validators';
 
 export default function Login() {
@@ -10,10 +12,11 @@ export default function Login() {
     const ubicacion = useLocation();
     const [mensajeError, setMensajeError] = useState('');
     const [ingresando, setIngresando] = useState(false);
+    const [ingresandoGoogle, setIngresandoGoogle] = useState(false);
 
     async function ingresar(evento) {
         evento.preventDefault();
-        if (ingresando) return;
+        if (ingresando || ingresandoGoogle) return;
 
         const formulario = new FormData(evento.currentTarget);
         const correo = String(formulario.get('correo') || '').trim();
@@ -38,9 +41,7 @@ export default function Login() {
         setMensajeError('');
         try {
             const usuario = await entrar(correo, clave);
-            const destino = usuario.rol === 'admin'
-                ? '/admin'
-                : ubicacion.state?.desde || '/';
+            const destino = destinoAutenticacion(usuario, ubicacion.state?.desde);
             navegar(destino);
         } catch (error) {
             setMensajeError(error.message);
@@ -56,11 +57,18 @@ export default function Login() {
                 <Campo label="Correo Electrónico" name="correo" type="email" />
                 <Campo label="Contraseña" name="clave" type="password" />
                 {mensajeError && <p className="alert alert-danger" role="alert">{mensajeError}</p>}
-                <button className="btn neon w-100" disabled={ingresando}>
+                <button className="btn neon w-100" disabled={ingresando || ingresandoGoogle}>
                     {ingresando ? 'Ingresando...' : 'Ingresar'}
                 </button>
             </form>
-            <Link to="/registro">Crear cuenta</Link>
+            <div className="auth-divider">o continúa con</div>
+            <AccesoGoogle ocupado={ingresando || ingresandoGoogle} onOcupado={setIngresandoGoogle} />
+            <div className="auth-register-callout">
+                <p>¿Todavía no tienes cuenta?</p>
+                <Link className="btn btn-outline-light w-100" to="/registro" state={ubicacion.state}>
+                    Crear cuenta gratis
+                </Link>
+            </div>
         </section>
     );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import AccesoGoogle from '../../components/AccesoGoogle';
 import { comunas } from '../../services/catalogoService';
 import { registro } from '../../services/identidadService';
 import { useFetch } from '../../hooks/useFetch';
@@ -8,13 +9,15 @@ import { Estado } from '../../components/Estado';
 
 export default function Registro() {
     const navegar = useNavigate();
+    const ubicacion = useLocation();
     const consultaComunas = useFetch(comunas.listar);
     const [mensajeError, setMensajeError] = useState('');
     const [registrando, setRegistrando] = useState(false);
+    const [registrandoGoogle, setRegistrandoGoogle] = useState(false);
 
     async function enviarRegistro(evento) {
         evento.preventDefault();
-        if (registrando || consultaComunas.loading || consultaComunas.error) return;
+        if (registrando || registrandoGoogle || consultaComunas.loading || consultaComunas.error) return;
 
         const formulario = Object.fromEntries(new FormData(evento.currentTarget));
         setRegistrando(true);
@@ -26,7 +29,7 @@ export default function Registro() {
                 comunaId: formulario.comunaId ? Number(formulario.comunaId) : null,
                 fechaNacimiento: formulario.fechaNacimiento || null
             });
-            navegar('/login');
+            navegar('/login', { state: ubicacion.state });
         } catch (error) {
             setMensajeError(error.message);
         } finally {
@@ -36,7 +39,10 @@ export default function Registro() {
 
     return (
         <section className="form-panel">
-            <h1>Registro</h1>
+            <h1>Crear cuenta</h1>
+            <p>Regístrate para comprar y consultar tus pedidos.</p>
+            <AccesoGoogle ocupado={registrando || registrandoGoogle} onOcupado={setRegistrandoGoogle} texto="signup_with" />
+            <div className="auth-divider">o regístrate con tu correo</div>
             <form onSubmit={enviarRegistro}>
                 <Campo label="RUN" name="run" maxLength={20} />
                 <Campo label="Nombre" name="nombre" maxLength={100} />
@@ -56,10 +62,11 @@ export default function Registro() {
                 </label>
                 <Estado {...consultaComunas} />
                 {mensajeError && <p className="alert alert-danger" role="alert">{mensajeError}</p>}
-                <button className="btn neon mt-3 w-100" disabled={registrando || consultaComunas.loading || Boolean(consultaComunas.error) || !consultaComunas.data.length}>
+                <button className="btn neon mt-3 w-100" disabled={registrando || registrandoGoogle || consultaComunas.loading || Boolean(consultaComunas.error) || !consultaComunas.data.length}>
                     {registrando ? 'Registrando...' : 'Registrarme'}
                 </button>
             </form>
+            <p className="mt-3 mb-0">¿Ya tienes cuenta? <Link to="/login" state={ubicacion.state}>Iniciar sesión</Link></p>
         </section>
     );
 }
